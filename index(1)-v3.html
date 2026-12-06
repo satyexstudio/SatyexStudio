@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SatyexStudio | Web Development, Video Editing & Creative Design Agency</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#05070e',
+                            900: '#0a0f1c',
+                            800: '#111827',
+                            700: '#1e293b',
+                        },
+                        brand: {
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'fadeScale': 'fadeScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeScale: {
+                            from: { opacity: '0', transform: 'translateY(12px) scale(0.98)' },
+                            to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        .glass-nav {
+            background: rgba(5, 7, 14, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(17, 24, 39, 0.7) 0%, rgba(10, 15, 28, 0.9) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.18);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #a855f7 100%);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #22d3ee;
+            margin-left: 4px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tab-panel {
+            animation: fadeScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl overflow-hidden border border-cyan-500/30 shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform shrink-0">
+                        <img src="./SatyexStudioLogo.jpg" alt="SatyexStudio Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-2xl tracking-tight text-white">Satyex<span class="gradient-text">Studio</span></span>
+                        <span class="block text-[10px] uppercase tracking-[0.2em] text-slate-400 -mt-1">Creative Studio</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-7">
+                    <a href="#home" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Web & Agency</a>
+                    <a href="#free-services" class="text-sm font-medium text-emerald-300 hover:text-emerald-200 transition-colors flex items-center gap-1.5">
+                        <span>Free Services</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 rounded-full border border-emerald-500/30">FREE</span>
+                    </a>
+                    <a href="#editing-studio" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                        Editing & Design
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold bg-cyan-500/20 text-cyan-300 rounded-full border border-cyan-500/30">NEW</span>
+                    </a>
+                    <a href="#why-us" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Why Us</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button type="button" onclick="handleAuthButtonClick()" id="nav-login-btn"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 hover:border-cyan-400/50 text-slate-100 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                        <i class="fas fa-user-circle text-cyan-400 text-base"></i>
+                        <span id="nav-login-label">Login</span>
+                    </button>
+
+                    <a href="https://wa.me/919424482069?text=Hi%20SatyexStudio!%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" 
+                       class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 transition-all hover:scale-105">
+                        <i class="fab fa-whatsapp text-base"></i>
+                        <span>Get a Quote</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-dark-800 border border-slate-700/70 text-slate-200 hover:text-cyan-400 focus:outline-none">
+                        <i class="fas fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-dark-800 hover:text-cyan-400">Home</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-dark-800 hover:text-cyan-400">Web & Digital Services</a>
+            <a href="#free-services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-500/20">Free Services & Logo Designer</a>
+            <a href="#editing-studio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-cyan-400 bg-cyan-500/10 border border-cyan-500/20">Editing & Designing Studio</a>
+            <a href="#why-us" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-dark-800 hover:text-cyan-400">Why Choose SatyexStudio</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-dark-800 hover:text-cyan-400">Contact Us</a>
+            <div class="pt-2 flex gap-2">
+                <button type="button" onclick="handleAuthButtonClick()" class="flex-1 py-3 px-4 rounded-xl bg-dark-800 border border-slate-700 text-white font-semibold text-sm">
+                    <i class="fas fa-user mr-1.5 text-cyan-400"></i> <span id="mobile-auth-label">Login</span>
+                </button>
+                <a href="https://wa.me/919424482069?text=Hello%20SatyexStudio!%20I%20am%20interested%20in%20your%20services." target="_blank" rel="noopener noreferrer"
+                   class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold text-sm">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== LOGIN MODAL ==================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-dark-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-fadeScale">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">SatyexStudio Portal</span>
+                    <h3 id="auth-modal-title" class="font-display font-extrabold text-2xl text-white">Member Login</h3>
+                </div>
+                <button type="button" onclick="closeLoginModal()" class="w-9 h-9 rounded-xl bg-dark-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="auth-form" class="space-y-4">
+                <div>
+                    <label for="auth-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Email Address</label>
+                    <input type="email" id="auth-email" required placeholder="you@example.com"
+                           class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm">
+                </div>
+                <div>
+                    <label for="auth-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Password</label>
+                    <input type="password" id="auth-password" required minlength="6" placeholder="••••••••"
+                           class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm">
+                </div>
+
+                <div id="auth-status" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+
+                <button type="submit" id="auth-submit-btn"
+                        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition-all cursor-pointer">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Powered by Supabase Auth</span>
+                <button type="button" onclick="toggleAuthMode()" id="toggle-auth-mode-btn" class="text-cyan-400 hover:underline font-semibold cursor-pointer">
+                    Create an account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 hero-grid-bg overflow-hidden">
+        <div class="absolute top-1/4 -left-24 w-80 h-80 bg-cyan-500/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 -right-24 w-96 h-96 bg-purple-600/20 rounded-full blur-[130px] pointer-events-none animate-pulse-slow"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-800/90 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-6 shadow-inner">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <span>Crafting Digital Experiences & Viral Visuals</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.15] mb-6">
+                        We Build Brands & <br class="hidden sm:inline">
+                        Create Next-Gen <br>
+                        <span id="typewriter-text" class="gradient-text"></span><span class="typewriter-cursor">&nbsp;</span>
+                    </h1>
+
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Welcome to <strong class="text-white">SatyexStudio</strong> — your all-in-one creative & tech partner. From high-converting websites and custom web apps to high-retention YouTube video editing, click-worthy thumbnails, and brand graphics.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#free-services" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-600 hover:opacity-95 text-white font-bold text-base shadow-xl shadow-cyan-600/25 transition-all hover:scale-[1.03] flex items-center justify-center gap-2">
+                            <i class="fas fa-gift"></i>
+                            <span>Try Free Logo Tool</span>
+                        </a>
+                        <a href="#editing-studio" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-dark-800 hover:bg-dark-700 border border-slate-700 hover:border-cyan-500/50 text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                            <span>Explore Editing & Design</span>
+                            <i class="fas fa-arrow-right text-sm text-cyan-400"></i>
+                        </a>
+                    </div>
+
+                    <div class="mt-10 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-2 sm:gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                        <div class="min-w-0">
+                            <div class="font-display font-extrabold text-xl sm:text-3xl text-white">150+</div>
+                            <div class="text-[11px] sm:text-sm text-slate-400 leading-tight mt-0.5">Projects Delivered</div>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-display font-extrabold text-xl sm:text-3xl text-cyan-400">98%</div>
+                            <div class="text-[11px] sm:text-sm text-slate-400 leading-tight mt-0.5">Client Satisfaction</div>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-display font-extrabold text-xl sm:text-3xl text-purple-400">24/7</div>
+                            <div class="text-[11px] sm:text-sm text-slate-400 leading-tight mt-0.5">Creative Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative min-w-0">
+                    <div class="glass-card rounded-3xl p-4 sm:p-7 relative overflow-hidden">
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-[11px] sm:text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20 truncate">satyexstudio.v2</span>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-dark-950/80 border border-slate-800 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-bold text-white text-xs sm:text-sm truncate">Full-Stack Web & UI/UX</h4>
+                                    <p class="text-[11px] sm:text-xs text-slate-400 truncate">Modern React, Next.js & Custom Portals</p>
+                                </div>
+                                <span class="text-[11px] font-semibold text-emerald-400 shrink-0">Active</span>
+                            </div>
+
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-dark-950/80 border border-purple-500/30 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fas fa-film"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-bold text-white text-xs sm:text-sm truncate">Viral Video Editing & Reels</h4>
+                                    <p class="text-[11px] sm:text-xs text-slate-400 truncate">4K Color Grading, Motion Graphics & SFX</p>
+                                </div>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-purple-500/20 text-purple-300 rounded-md shrink-0">Trending</span>
+                            </div>
+
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-dark-950/80 border border-slate-800 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fas fa-wand-magic-sparkles"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-bold text-white text-xs sm:text-sm truncate">High-CTR Thumbnails & Branding</h4>
+                                    <p class="text-[11px] sm:text-xs text-slate-400 truncate">YouTube Packaging, Logos & Social Kits</p>
+                                </div>
+                                <span class="text-[11px] font-semibold text-cyan-400 shrink-0">Pro</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-800/80">
+                            <div class="flex justify-between items-center gap-2 text-xs text-slate-400 mb-2">
+                                <span class="truncate">Render & Deployment Speed</span>
+                                <span class="text-cyan-400 font-semibold shrink-0">Ultra Fast</span>
+                            </div>
+                            <div class="w-full h-2 bg-dark-950 rounded-full overflow-hidden">
+                                <div class="h-full w-4/5 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CORE AGENCY SERVICES ==================== -->
+    <section id="services" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-widest">What We Do</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4">
+                    Core Digital & <span class="gradient-text">Web Solutions</span>
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    We combine clean code with bold aesthetics to build digital products that scale your business and captivate your audience.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Web Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Blazing-fast, mobile-first business websites, e-commerce stores, and custom web applications built with modern frameworks.
+                        </p>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                        <span>Start Website</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">UI/UX Design</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Intuitive user interfaces, interactive Figma prototypes, and sleek dark/light design systems engineered for conversions.
+                        </p>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-purple-400 hover:text-purple-300">
+                        <span>Design UI/UX</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">SEO & Growth</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Search engine optimization, speed optimization, and targeted digital marketing strategies to rank your brand on top.
+                        </p>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300">
+                        <span>Boost Traffic</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Brand Identity</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Memorable brand storytelling, typography systems, color palettes, and complete digital brand guidelines.
+                        </p>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+                        <span>Build Brand</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FREE SERVICES & LOGO DESIGNER ==================== -->
+    <section id="free-services" class="py-20 sm:py-28 bg-dark-900/70 border-y border-slate-800/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fas fa-gift"></i>
+                    <span>Free Community Tools</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
+                    Free Services & <span class="gradient-text">Logo Designer</span>
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Tap any free service card below to preview it instantly, or create a custom logo right here with automatic SatyexStudio watermark.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5 mb-10 reveal">
+                <button type="button" onclick="selectFreeService('logo')" id="free-card-logo"
+                        class="free-service-card text-left glass-card rounded-2xl p-5 border-emerald-400/50 bg-emerald-500/5 cursor-pointer">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-lg">
+                            <i class="fas fa-compass-drafting"></i>
+                        </span>
+                        <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-300">ACTIVE TOOL</span>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-lg">Free Logo Designer</h3>
+                    <p class="text-slate-400 text-xs mt-1">Customize text, icon & neon theme with auto SatyexStudio watermark on export.</p>
+                </button>
+
+                <button type="button" onclick="selectFreeService('hook')" id="free-card-hook"
+                        class="free-service-card text-left glass-card rounded-2xl p-5 cursor-pointer">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-lg">
+                            <i class="fas fa-clapperboard"></i>
+                        </span>
+                        <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-cyan-500/20 text-cyan-300">PREVIEW</span>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-lg">Reel Hook & Caption Idea</h3>
+                    <p class="text-slate-400 text-xs mt-1">Instant viral hook ideas & pacing tips for Reels, Shorts, and YouTube intros.</p>
+                </button>
+
+                <button type="button" onclick="selectFreeService('audit')" id="free-card-audit"
+                        class="free-service-card text-left glass-card rounded-2xl p-5 cursor-pointer">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center text-lg">
+                            <i class="fas fa-globe"></i>
+                        </span>
+                        <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-purple-500/20 text-purple-300">PREVIEW</span>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-lg">Website & Thumbnail Check</h3>
+                    <p class="text-slate-400 text-xs mt-1">Quick checklist preview for page speed, mobile layout, and thumbnail contrast.</p>
+                </button>
+            </div>
+
+            <div id="free-service-preview-banner" class="glass-card rounded-2xl p-5 mb-10 border-cyan-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 reveal">
+                <div>
+                    <span id="free-preview-badge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Preview Mode • Free Logo Designer</span>
+                    <h4 id="free-preview-title" class="font-display font-bold text-lg text-white mt-0.5">Interactive Logo Generator + Auto Watermark</h4>
+                    <p id="free-preview-desc" class="text-slate-400 text-xs sm:text-sm mt-1">Design a logo below and download PNG — every downloaded logo includes the SatyexStudio watermark.</p>
+                </div>
+                <a href="#logo-designer-workspace" class="px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 font-semibold text-xs text-center shrink-0">
+                    Jump to Logo Designer <i class="fas fa-arrow-down ml-1"></i>
+                </a>
+            </div>
+
+            <div id="logo-designer-workspace" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-8 border-cyan-500/20 reveal">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-5">
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl text-white">SatyexStudio <span class="gradient-text">Logo Designer</span></h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1">Every exported logo automatically adds a <strong class="text-cyan-300">SatyexStudio</strong> watermark.</p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="logo-brand-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Brand / Channel Name</label>
+                                <input type="text" id="logo-brand-input" maxlength="22" value="SatyexStudio"
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400 text-sm">
+                            </div>
+                            <div>
+                                <label for="logo-tagline-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Tagline (Optional)</label>
+                                <input type="text" id="logo-tagline-input" maxlength="32" value="Edit • Code • Create"
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="logo-icon-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Symbol Style</label>
+                                <select id="logo-icon-select"
+                                        class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400 text-sm">
+                                    <option value="code">SatyexStudio Logo (JPG)</option>
+                                    <option value="bolt">Lightning Bolt (⚡)</option>
+                                    <option value="play">Creator Play (▶)</option>
+                                    <option value="spark">Studio Star (✦)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="logo-theme-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Color Theme</label>
+                                <select id="logo-theme-select"
+                                        class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400 text-sm">
+                                    <option value="cyan-purple">Cyan → Purple Neon</option>
+                                    <option value="emerald-blue">Emerald → Blue Tech</option>
+                                    <option value="amber-rose">Amber → Rose Creator</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button type="button" onclick="downloadWatermarkedLogo()"
+                                    class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center gap-2 cursor-pointer">
+                                <i class="fas fa-download"></i>
+                                <span>Download Logo (With Watermark)</span>
+                            </button>
+                            <span class="text-xs text-slate-400">
+                                <i class="fas fa-shield-halved text-cyan-400 mr-1"></i>Watermark: <strong>SatyexStudio</strong>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div class="w-full max-w-md rounded-2xl bg-dark-950 border border-slate-800 p-4 shadow-inner">
+                            <div class="flex items-center justify-between text-[11px] text-slate-500 mb-3 font-mono">
+                                <span>LIVE LOGO PREVIEW</span>
+                                <span>512 × 512 PX</span>
+                            </div>
+                            <canvas id="logo-canvas" width="512" height="512" class="w-full h-auto rounded-xl border border-slate-800/90"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE EDITING & DESIGNING STUDIO ==================== -->
+    <section id="editing-studio" class="py-20 sm:py-28 bg-dark-900/60 border-b border-slate-800/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fas fa-sparkles"></i>
+                    <span>Creator & Media Studio</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
+                    Editing & <span class="gradient-text">Designing Hub</span>
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Tap on any category below to explore specialized editing & design options, trending edits, and custom packages.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-12 reveal" role="tablist" aria-label="Editing and Designing Categories">
+                <button type="button" onclick="switchStudioTab('video')" id="tab-btn-video"
+                        class="studio-tab-btn active-tab px-6 py-3.5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 transition-all cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25">
+                    <i class="fas fa-video"></i>
+                    <span>Video Editing</span>
+                    <span class="px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">5+</span>
+                </button>
+
+                <button type="button" onclick="switchStudioTab('thumbnail')" id="tab-btn-thumbnail"
+                        class="studio-tab-btn px-6 py-3.5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 transition-all cursor-pointer bg-dark-800 text-slate-300 border border-slate-700 hover:border-cyan-500/40 hover:text-white">
+                    <i class="fas fa-image"></i>
+                    <span>Thumbnail Design</span>
+                    <span class="px-2 py-0.5 text-xs rounded-full bg-slate-700 text-slate-300">4+</span>
+                </button>
+
+                <button type="button" onclick="switchStudioTab('graphics')" id="tab-btn-graphics"
+                        class="studio-tab-btn px-6 py-3.5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 transition-all cursor-pointer bg-dark-800 text-slate-300 border border-slate-700 hover:border-purple-500/40 hover:text-white">
+                    <i class="fas fa-pen-nib"></i>
+                    <span>Graphic Design</span>
+                    <span class="px-2 py-0.5 text-xs rounded-full bg-slate-700 text-slate-300">4+</span>
+                </button>
+            </div>
+
+            <div id="sub-options-bar" class="flex flex-wrap items-center justify-center gap-2 mb-10"></div>
+            <div id="studio-content-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+            <div class="mt-14 glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border-cyan-500/20">
+                <div class="flex items-center gap-4 text-center md:text-left flex-col md:flex-row">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center text-white text-2xl shrink-0 shadow-lg">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-xl text-white">Need a Monthly Creator Package?</h4>
+                        <p class="text-slate-400 text-sm mt-1">Get bundled YouTube Videos + Reels + High-CTR Thumbnails at special agency rates.</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/919424482069?text=Hi%20SatyexStudio!%20I%20want%20to%20know%20about%20your%20Monthly%20Video%20Editing%20%26%20Thumbnail%20packages." target="_blank" rel="noopener noreferrer"
+                   class="w-full md:w-auto px-6 py-3.5 rounded-xl bg-white text-dark-950 hover:bg-cyan-400 hover:text-dark-950 font-bold text-sm transition-all text-center shrink-0">
+                    Request Custom Pack
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIDEO / PREVIEW MODAL ==================== -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-dark-900 border border-slate-700 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative animate-fadeScale">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+                <div>
+                    <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-cyan-400">Category</span>
+                    <h3 id="modal-title" class="font-display font-bold text-lg text-white">Project Preview</h3>
+                </div>
+                <button type="button" onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-dark-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div id="modal-media-box" class="aspect-video w-full rounded-2xl overflow-hidden bg-dark-950 border border-slate-800 flex items-center justify-center relative"></div>
+                <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p id="modal-desc" class="text-sm text-slate-300 max-w-xl"></p>
+                    <a id="modal-wa-link" href="https://wa.me/919424482069" target="_blank" rel="noopener noreferrer"
+                       class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm text-center shrink-0">
+                        Order Similar Style
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== WHY CHOOSE SATYEXSTUDIO ==================== -->
+    <section id="why-us" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-cyan-400 font-semibold text-sm uppercase tracking-widest">Why SatyexStudio</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-5">
+                        Built for Creators, Startups & <span class="gradient-text">Ambitious Brands</span>
+                    </h2>
+                    <p class="text-slate-400 text-base leading-relaxed mb-8">
+                        Unlike traditional agencies, SatyexStudio merges technical engineering with viral social media storytelling. Whether you need a custom website or a trending reel edit, we deliver on time with zero compromise.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-white font-semibold text-sm transition-all">
+                        <span>Work With Our Team</span>
+                        <i class="fas fa-arrow-right text-cyan-400"></i>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6 reveal">
+                    <div class="glass-card rounded-3xl p-6">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fas fa-gauge-high"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Fast Turnaround</h3>
+                        <p class="text-slate-400 text-sm">24–48 hour delivery for thumbnails & reels, and rapid sprint launches for websites.</p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">High-Retention Edits</h3>
+                        <p class="text-slate-400 text-sm">Pacing, sound design, and visual hooks crafted specifically to maximize watch time and CTR.</p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">100% Custom Code</h3>
+                        <p class="text-slate-400 text-sm">Clean, SEO-friendly, responsive code tailored to your exact brand identity—no bloated templates.</p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Direct Founder Support</h3>
+                        <p class="text-slate-400 text-sm">Direct communication via WhatsApp & Call for smooth revisions and transparent progress.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CHATBOT (ABOVE CONTACT INFO) ==================== -->
+    <section id="chatbot-section" class="pt-16 pb-8 bg-dark-900/60 border-t border-slate-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-cyan-400 font-semibold text-xs sm:text-sm uppercase tracking-widest">Instant Assistant</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1.5">
+                    SatyexStudio <span class="gradient-text">Smart Chatbot</span>
+                </h2>
+                <p class="text-slate-400 text-sm mt-2">
+                    Ask about web development, video editing, thumbnails, or free tools before filling the contact form below.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl overflow-hidden border-cyan-500/25">
+                <div class="px-6 py-4 bg-dark-950/90 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white text-lg">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-sm sm:text-base">SatyexBot</h3>
+                            <span class="inline-flex items-center gap-1.5 text-xs text-emerald-400">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Online • Ready to Help
+                            </span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="resetChatbot()" class="text-xs text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer">
+                        <i class="fas fa-rotate-right mr-1"></i> Reset
+                    </button>
+                </div>
+
+                <div id="chatbot-messages" class="p-5 sm:p-6 h-72 overflow-y-auto space-y-3.5 bg-dark-950/50">
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs shrink-0 mt-0.5">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="bg-dark-800 border border-slate-700/80 text-slate-200 text-sm rounded-2xl rounded-tl-none px-4 py-3 max-w-[82%]">
+                            Namaste! Welcome to <strong>SatyexStudio</strong>. What are you looking for today — Website, Video Editing, Thumbnail/Logo, or our Free Logo Designer?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 py-2.5 bg-dark-900/90 border-t border-slate-800/80 flex flex-wrap gap-2">
+                    <button type="button" onclick="sendQuickChat('Web Development')" class="px-3 py-1.5 rounded-full text-xs bg-dark-800 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700 transition-colors cursor-pointer">Web Development</button>
+                    <button type="button" onclick="sendQuickChat('Video Editing & Reels')" class="px-3 py-1.5 rounded-full text-xs bg-dark-800 hover:bg-purple-500/20 text-purple-300 border border-slate-700 transition-colors cursor-pointer">Video Editing & Reels</button>
+                    <button type="button" onclick="sendQuickChat('Free Logo Tool')" class="px-3 py-1.5 rounded-full text-xs bg-dark-800 hover:bg-emerald-500/20 text-emerald-300 border border-slate-700 transition-colors cursor-pointer">Free Logo Tool</button>
+                    <button type="button" onclick="sendQuickChat('Instagram & Facebook')" class="px-3 py-1.5 rounded-full text-xs bg-dark-800 hover:bg-pink-500/20 text-pink-300 border border-slate-700 transition-colors cursor-pointer">Instagram & Facebook</button>
+                </div>
+
+                <form id="chatbot-form" class="p-4 bg-dark-950 border-t border-slate-800 flex items-center gap-3">
+                    <input type="text" id="chatbot-input" required placeholder="Type your question here..."
+                           class="flex-1 px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm">
+                    <button type="submit"
+                            class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-sm transition-all cursor-pointer">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="py-16 sm:py-24 bg-dark-900/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-widest">Get In Touch</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4">
+                    Let's Start Your <span class="gradient-text">Next Project</span>
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Have a website idea, video editing project, or design requirement? Reach out directly or send us a message below.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10 reveal">
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="glass-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">Phone & WhatsApp</h3>
+                            <p class="text-slate-400 text-sm mb-2">Available for calls & instant WhatsApp chat</p>
+                            <a href="tel:+919424482069" class="block text-cyan-400 font-semibold hover:underline">+91 9424482069</a>
+                            <a href="https://wa.me/919424482069?text=Hello%20SatyexStudio!%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 mt-2 text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
+                                <span>Message on WhatsApp</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-display font-bold text-white text-lg">Official Email</h3>
+                            <p class="text-slate-400 text-sm mb-2">Send project briefs, scripts, or inquiries</p>
+                            <a href="mailto:satyexstudio@gmail.com" class="text-cyan-400 font-semibold hover:underline break-all">satyexstudio@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h3 class="font-display font-bold text-white text-lg">Instagram & Facebook</h3>
+                            <p class="text-slate-400 text-sm mb-3">Follow our latest edits, reels & studio updates</p>
+                            <div class="flex flex-wrap gap-2.5">
+                                <a href="https://www.instagram.com/satyexstudio?hvrq=MTdmcGFzZmk0dGZ3cg==" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-pink-300 text-xs font-semibold transition-all">
+                                    <i class="fab fa-instagram text-sm"></i>
+                                    <span>@satyexstudio</span>
+                                </a>
+                                <a href="https://www.facebook.com/share/1C5XBy1CXN/" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-300 text-xs font-semibold transition-all">
+                                    <i class="fab fa-facebook-f text-sm"></i>
+                                    <span>Facebook Page</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">Studio Location</h3>
+                            <p class="text-slate-400 text-sm mb-1">Serving clients across India & Worldwide</p>
+                            <p class="text-slate-200 font-medium">Nateran, Distt. Vidisha, Madhya Pradesh (MP), India</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="glass-card rounded-3xl p-6 sm:p-10 space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="client-name" class="block text-sm font-medium text-slate-300 mb-2">Your Name *</label>
+                                <input type="text" id="client-name" required placeholder="Enter your name"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-dark-950/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors">
+                            </div>
+                            <div>
+                                <label for="client-phone" class="block text-sm font-medium text-slate-300 mb-2">Phone / WhatsApp *</label>
+                                <input type="tel" id="client-phone" required placeholder="+91 XXXXX XXXXX"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-dark-950/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="service-select" class="block text-sm font-medium text-slate-300 mb-2">Select Service *</label>
+                            <select id="service-select"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-dark-950/90 border border-slate-700 text-white focus:outline-none focus:border-cyan-400 transition-colors">
+                                <option value="Web Design & Development">Web Design & Development</option>
+                                <option value="Video Editing (YouTube / Reels / Shorts)">Video Editing (YouTube / Reels / Shorts)</option>
+                                <option value="Thumbnail Design (High-CTR)">Thumbnail Design (High-CTR)</option>
+                                <option value="Graphic Design & Brand Logo">Graphic Design & Brand Logo</option>
+                                <option value="Complete Creator / Business Bundle">Complete Creator / Business Bundle</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="project-details" class="block text-sm font-medium text-slate-300 mb-2">Project Details *</label>
+                            <textarea id="project-details" rows="4" required placeholder="Tell us about your website, video style, or design requirements..."
+                                      class="w-full px-4 py-3.5 rounded-xl bg-dark-950/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"></textarea>
+                        </div>
+
+                        <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm"></div>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button type="submit"
+                                    class="flex-1 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 hover:opacity-95 text-white font-bold text-base shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fab fa-whatsapp text-lg"></i>
+                                <span>Save & Send via WhatsApp</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-dark-950 border-t border-slate-800/80 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-slate-800/80">
+                <div class="text-center md:text-left">
+                    <a href="#home" class="inline-flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg overflow-hidden border border-cyan-500/30 shrink-0">
+                            <img src="./SatyexStudioLogo.jpg" alt="SatyexStudio Logo" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-display font-extrabold text-2xl text-white">Satyex<span class="gradient-text">Studio</span></span>
+                    </a>
+                    <p class="text-slate-400 text-sm mt-2 max-w-sm">
+                        Creative Web Development, High-Retention Video Editing & Graphic Design Agency based in Nateran, Vidisha (MP).
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                    <a href="#home" class="hover:text-cyan-400 transition-colors">Home</a>
+                    <a href="#services" class="hover:text-cyan-400 transition-colors">Web Services</a>
+                    <a href="#free-services" class="hover:text-emerald-400 transition-colors">Free Services</a>
+                    <a href="#editing-studio" class="hover:text-cyan-400 transition-colors">Editing & Design</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://www.instagram.com/satyexstudio?hvrq=MTdmcGFzZmk0dGZ3cg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                       class="w-10 h-10 rounded-xl bg-dark-800 hover:bg-pink-500/20 hover:text-pink-400 border border-slate-700 flex items-center justify-center text-slate-300 transition-all">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1C5XBy1CXN/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                       class="w-10 h-10 rounded-xl bg-dark-800 hover:bg-blue-500/20 hover:text-blue-400 border border-slate-700 flex items-center justify-center text-slate-300 transition-all">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/919424482069" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                       class="w-10 h-10 rounded-xl bg-dark-800 hover:bg-emerald-500/20 hover:text-emerald-400 border border-slate-700 flex items-center justify-center text-slate-300 transition-all">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:satyexstudio@gmail.com" aria-label="Email"
+                       class="w-10 h-10 rounded-xl bg-dark-800 hover:bg-cyan-500/20 hover:text-cyan-400 border border-slate-700 flex items-center justify-center text-slate-300 transition-all">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+919424482069" aria-label="Call"
+                       class="w-10 h-10 rounded-xl bg-dark-800 hover:bg-purple-500/20 hover:text-purple-400 border border-slate-700 flex items-center justify-center text-slate-300 transition-all">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="year"></span> SatyexStudio Creative Agency. All rights reserved.</p>
+                <p>Nateran, Distt. Vidisha, Madhya Pradesh • +91 9424482069</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919424482069?text=Hi%20SatyexStudio!%20I%20need%20help%20with%20a%20project." target="_blank" rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/40 flex items-center justify-center text-2xl transition-transform hover:scale-110">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // ==================== SUPABASE INIT ====================
+        const SUPABASE_URL = "https://iamkfwhojdpncowdmyqm.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_XZSbsCCk0lYJGyWVMOw7Tw_-nHQldXr";
+        let supabaseClient = null;
+        let currentUser = null;
+
+        if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase?.createClient) {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+
+        function updateAuthUI(user) {
+            currentUser = user || null;
+            const desktopLabel = document.getElementById('nav-login-label');
+            const mobileLabel = document.getElementById('mobile-auth-label');
+            if (currentUser?.email) {
+                const text = `${currentUser.email.split('@')[0]} (Logout)`;
+                desktopLabel.textContent = text;
+                mobileLabel.textContent = text;
+            } else {
+                desktopLabel.textContent = 'Login';
+                mobileLabel.textContent = 'Login';
+            }
+        }
+
+        async function handleAuthButtonClick() {
+            if (currentUser && supabaseClient) {
+                await supabaseClient.auth.signOut();
+                updateAuthUI(null);
+                return;
+            }
+            openLoginModal();
+        }
+
+        if (supabaseClient) {
+            supabaseClient.auth.getSession().then(({ data }) => {
+                updateAuthUI(data?.session?.user || null);
+            });
+            supabaseClient.auth.onAuthStateChange((_event, session) => {
+                updateAuthUI(session?.user || null);
+            });
+        }
+
+        // ==================== LOGIN MODAL LOGIC ====================
+        let isSignUpMode = false;
+        const loginModal = document.getElementById('login-modal');
+        const authForm = document.getElementById('auth-form');
+        const authStatus = document.getElementById('auth-status');
+
+        function openLoginModal() {
+            loginModal.classList.remove('hidden');
+            loginModal.classList.add('flex');
+            authStatus.classList.add('hidden');
+        }
+
+        function closeLoginModal() {
+            loginModal.classList.add('hidden');
+            loginModal.classList.remove('flex');
+        }
+
+        function toggleAuthMode() {
+            isSignUpMode = !isSignUpMode;
+            document.getElementById('auth-modal-title').textContent = isSignUpMode ? 'Create Account' : 'Member Login';
+            document.getElementById('auth-submit-btn').textContent = isSignUpMode ? 'Sign Up' : 'Sign In';
+            document.getElementById('toggle-auth-mode-btn').textContent = isSignUpMode ? 'Already have an account? Sign In' : 'Create an account';
+            authStatus.classList.add('hidden');
+        }
+
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) closeLoginModal();
+        });
+
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+
+            authStatus.className = "p-3 rounded-xl text-xs font-medium bg-cyan-500/15 border border-cyan-500/30 text-cyan-300";
+            authStatus.textContent = isSignUpMode ? "Creating account..." : "Signing in...";
+            authStatus.classList.remove('hidden');
+
+            if (!supabaseClient) {
+                authStatus.className = "p-3 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/30 text-rose-300";
+                authStatus.textContent = "Supabase client not initialized.";
+                return;
+            }
+
+            const { data, error } = isSignUpMode
+                ? await supabaseClient.auth.signUp({ email, password })
+                : await supabaseClient.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                authStatus.className = "p-3 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/30 text-rose-300";
+                authStatus.textContent = error.message;
+                return;
+            }
+
+            if (data?.user) {
+                updateAuthUI(data.user);
+            }
+            authStatus.className = "p-3 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/30 text-emerald-300";
+            authStatus.textContent = isSignUpMode
+                ? "Account created! Check email if confirmation is enabled."
+                : `Logged in as ${email}`;
+            setTimeout(closeLoginModal, 1000);
+        });
+
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            }
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Smooth Typewriter Effect
+        const typewriterElement = document.getElementById('typewriter-text');
+        const roles = [
+            "Web Development",
+            "Viral Video Editing",
+            "High-CTR Thumbnails",
+            "Graphic Designing",
+            "Digital Branding"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentWord = roles[roleIndex];
+            if (isDeleting) {
+                typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typingSpeed = isDeleting ? 45 : 95;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typingSpeed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typingSpeed = 350;
+            }
+
+            setTimeout(typeEffect, typingSpeed);
+        }
+        document.addEventListener('DOMContentLoaded', typeEffect);
+
+        // 3. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ==================== FREE SERVICES PREVIEW + LOGO DESIGNER ====================
+        const freeServicePreviews = {
+            logo: {
+                badge: "Active Tool • Free Logo Designer",
+                title: "SatyexStudio Logo Designer",
+                desc: "Scrolling to SatyexStudio Logo Designer — customize text, icon & neon theme below."
+            },
+            hook: {
+                badge: "Coming Soon • Reel Hook & Caption Idea",
+                title: "Coming Soon",
+                desc: "Reel Hook & Caption Idea is coming soon in SatyexStudio."
+            },
+            audit: {
+                badge: "Coming Soon • Website & Thumbnail Check",
+                title: "Coming Soon",
+                desc: "Website & Thumbnail Check is coming soon in SatyexStudio."
+            }
+        };
+
+        function selectFreeService(key) {
+            const info = freeServicePreviews[key];
+            if (!info) return;
+            document.getElementById('free-preview-badge').textContent = info.badge;
+            document.getElementById('free-preview-title').textContent = info.title;
+            document.getElementById('free-preview-desc').textContent = info.desc;
+
+            document.querySelectorAll('.free-service-card').forEach(card => {
+                card.classList.remove('border-emerald-400/50', 'bg-emerald-500/5');
+            });
+            const activeCard = document.getElementById(`free-card-${key}`);
+            if (activeCard) {
+                activeCard.classList.add('border-emerald-400/50', 'bg-emerald-500/5');
+            }
+
+            if (key === 'logo') {
+                const target = document.getElementById('logo-designer-workspace');
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } else {
+                const banner = document.getElementById('free-service-preview-banner');
+                if (banner) {
+                    banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+        }
+
+        const logoCanvas = document.getElementById('logo-canvas');
+        const logoCtx = logoCanvas.getContext('2d');
+        const logoImg = new Image();
+        let logoImgLoaded = false;
+        logoImg.onload = function() {
+            logoImgLoaded = true;
+            renderLogoCanvas();
+        };
+        logoImg.src = './SatyexStudioLogo.jpg';
+        const brandInput = document.getElementById('logo-brand-input');
+        const taglineInput = document.getElementById('logo-tagline-input');
+        const iconSelect = document.getElementById('logo-icon-select');
+        const themeSelect = document.getElementById('logo-theme-select');
+
+        function getThemeColors(theme) {
+            if (theme === 'emerald-blue') return { primary: '#10b981', secondary: '#3b82f6', glow: 'rgba(16, 185, 129, 0.25)' };
+            if (theme === 'amber-rose') return { primary: '#f59e0b', secondary: '#f43f5e', glow: 'rgba(245, 158, 11, 0.25)' };
+            return { primary: '#06b6d4', secondary: '#8b5cf6', glow: 'rgba(6, 182, 212, 0.25)' };
+        }
+
+        function renderLogoCanvas() {
+            const size = logoCanvas.width;
+            const ctx = logoCtx;
+            const brand = (brandInput.value.trim() || 'SatyexStudio');
+            const tagline = taglineInput.value.trim();
+            const iconType = iconSelect.value;
+            const colors = getThemeColors(themeSelect.value);
+
+            ctx.fillStyle = '#070b14';
+            ctx.fillRect(0, 0, size, size);
+
+            const radGrad = ctx.createRadialGradient(size / 2, size * 0.42, 20, size / 2, size * 0.42, 220);
+            radGrad.addColorStop(0, colors.glow);
+            radGrad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+            ctx.fillStyle = radGrad;
+            ctx.fillRect(0, 0, size, size);
+
+            const boxSize = 136;
+            const boxX = (size - boxSize) / 2;
+            const boxY = 105;
+            const grad = ctx.createLinearGradient(boxX, boxY, boxX + boxSize, boxY + boxSize);
+            grad.addColorStop(0, colors.primary);
+            grad.addColorStop(1, colors.secondary);
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxSize, boxSize, 32);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 8;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const cx = size / 2;
+            const cy = boxY + boxSize / 2;
+
+            if (iconType === 'code') {
+                if (logoImgLoaded && logoImg) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.roundRect(boxX, boxY, boxSize, boxSize, 32);
+                    ctx.clip();
+                    ctx.drawImage(logoImg, boxX, boxY, boxSize, boxSize);
+                    ctx.restore();
+                } else {
+                    ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('SS', cx, cy + 2);
+                }
+            } else if (iconType === 'bolt') {
+                ctx.beginPath();
+                ctx.moveTo(cx + 8, cy - 36);
+                ctx.lineTo(cx - 22, cy + 4);
+                ctx.lineTo(cx + 2, cy + 4);
+                ctx.lineTo(cx - 8, cy + 36);
+                ctx.lineTo(cx + 22, cy - 4);
+                ctx.lineTo(cx - 2, cy - 4);
+                ctx.closePath();
+                ctx.fill();
+            } else if (iconType === 'play') {
+                ctx.beginPath();
+                ctx.moveTo(cx - 18, cy - 30);
+                ctx.lineTo(cx + 26, cy);
+                ctx.lineTo(cx - 18, cy + 30);
+                ctx.closePath();
+                ctx.fill();
+            } else {
+                ctx.font = 'bold 64px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('✦', cx, cy + 3);
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillText(brand, cx, 312);
+
+            if (tagline) {
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '600 18px Inter, sans-serif';
+                ctx.fillText(tagline.toUpperCase(), cx, 352);
+            }
+
+            ctx.save();
+            ctx.font = '700 15px Inter, sans-serif';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.textAlign = 'right';
+            ctx.fillText('Watermark • SatyexStudio', size - 24, size - 20);
+            ctx.restore();
+        }
+
+        function downloadWatermarkedLogo() {
+            renderLogoCanvas();
+            const link = document.createElement('a');
+            const safeName = (brandInput.value.trim() || 'logo').toLowerCase().replace(/[^a-z0-9-_]+/g, '-');
+            link.download = `${safeName}-satyexstudio.png`;
+            link.href = logoCanvas.toDataURL('image/png');
+            link.click();
+        }
+
+        [brandInput, taglineInput, iconSelect, themeSelect].forEach(el => {
+            el.addEventListener('input', renderLogoCanvas);
+            el.addEventListener('change', renderLogoCanvas);
+        });
+        renderLogoCanvas();
+
+        // 4. Interactive Editing & Designing Studio Data
+        const studioData = {
+            video: {
+                subOptions: ["All Video Edits", "YouTube Long-Form", "Instagram Reels & Shorts", "Gaming & VFX", "Podcast Edits"],
+                items: [
+                    {
+                        sub: "Instagram Reels & Shorts",
+                        title: "Viral Hormozi & Documentary Reels",
+                        badge: "TRENDING",
+                        badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/30",
+                        duration: "0:45 • 4K 60FPS",
+                        views: "1.2M+ Views Style",
+                        desc: "Fast-paced kinetic captions, B-roll overlays, custom whoosh/bass SFX, and zoom hooks engineered for maximum retention.",
+                        gradient: "from-cyan-600/30 via-blue-900/50 to-dark-950",
+                        icon: "fa-bolt",
+                        youtubeId: "s8K-zCw68gM"
+                    },
+                    {
+                        sub: "YouTube Long-Form",
+                        title: "High-Retention Tech & Storytelling Edits",
+                        badge: "POPULAR",
+                        badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
+                        duration: "12:30 • 4K HDR",
+                        views: "72% Avg Retention",
+                        desc: "Clean motion graphics, custom animated callouts, smooth transitions, and crisp audio mastering for YouTube creators.",
+                        gradient: "from-purple-600/30 via-indigo-900/50 to-dark-950",
+                        icon: "fa-play",
+                        youtubeId: "ynqdkvDpm0U"
+                    },
+                    {
+                        sub: "Gaming & VFX",
+                        title: "Cinematic Gaming Montage & Beat-Sync",
+                        badge: "VFX PRO",
+                        badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30",
+                        duration: "3:15 • 120FPS Slow-Mo",
+                        views: "3D Camera & Saber VFX",
+                        desc: "Velocity beat-syncing, 3D camera tracking, RGB glow shaders, and cinematic color grading for gaming channels.",
+                        gradient: "from-emerald-600/30 via-teal-900/50 to-dark-950",
+                        icon: "fa-gamepad",
+                        youtubeId: "Ql-1okS-At0"
+                    },
+                    {
+                        sub: "Podcast Edits",
+                        title: "Multi-Cam Podcast & Viral Hook Trailers",
+                        badge: "CREATOR CHOICE",
+                        badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+                        duration: "45:00 + 5 Shorts",
+                        views: "Studio Audio Cleanup",
+                        desc: "Multi-angle switching, studio vocal enhancement, engaging intro trailers, and 5 vertical highlight clips included.",
+                        gradient: "from-blue-600/30 via-slate-900 to-dark-950",
+                        icon: "fa-microphone-lines",
+                        youtubeId: "HGyitdOwwws"
+                    },
+                    {
+                        sub: "YouTube Long-Form",
+                        title: "Cinematic Travel & Commercial Promo",
+                        badge: "4K COLOR",
+                        badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
+                        duration: "2:10 • LUT Graded",
+                        views: "Brand Commercial",
+                        desc: "Film-grade LUT color correction, speed ramps, ambient sound design, and dynamic title animations for brands.",
+                        gradient: "from-fuchsia-600/30 via-purple-950 to-dark-950",
+                        icon: "fa-film",
+                        youtubeId: "DUiPLfeoRHk"
+                    },
+                    {
+                        sub: "Instagram Reels & Shorts",
+                        title: "3D Motion Graphics & Explainer Shorts",
+                        badge: "HIGH ENGAGEMENT",
+                        badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+                        duration: "0:55 • 60FPS",
+                        views: "Finance & EdTech",
+                        desc: "Custom animated charts, map animations, and crisp visual storytelling for finance, business, and educational creators.",
+                        gradient: "from-amber-600/30 via-orange-950 to-dark-950",
+                        icon: "fa-chart-pie",
+                        youtubeId: "Y7k3c6MQqk0"
+                    }
+                ]
+            },
+            thumbnail: {
+                subOptions: ["All Thumbnails", "Gaming & Challenge", "Tech & Finance", "Podcast & Vlog"],
+                items: [
+                    {
+                        sub: "Gaming & Challenge",
+                        title: "3D Lighting & High-Expression Gaming Thumbnails",
+                        badge: "14.8% CTR",
+                        badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+                        duration: "1920x1080 • Custom Rim Light",
+                        views: "A/B Test Variants Included",
+                        desc: "Vibrant rim lighting, dramatic depth-of-field, custom 3D elements, and bold 3-word hooks designed to win clicks.",
+                        gradient: "from-amber-500/30 via-rose-900/40 to-dark-950",
+                        icon: "fa-fire"
+                    },
+                    {
+                        sub: "Tech & Finance",
+                        title: "Clean Gadget Review & Finance Comparison Art",
+                        badge: "HIGH CTR",
+                        badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
+                        duration: "4K Crisp Retouching",
+                        views: "Curiosity Gap Layout",
+                        desc: "Sharp product cutouts, glowing comparison arrows, clean studio backdrops, and high-contrast readable typography.",
+                        gradient: "from-cyan-500/30 via-blue-900/40 to-dark-950",
+                        icon: "fa-microchip"
+                    },
+                    {
+                        sub: "Podcast & Vlog",
+                        title: "Documentary & Podcast Storytelling Thumbnails",
+                        badge: "VIRAL STYLE",
+                        badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30",
+                        duration: "Color Graded Portrait",
+                        views: "Emotional Framing",
+                        desc: "Cinematic skin-tone grading, moody background compositing, and compelling visual contrast for podcasts & vlogs.",
+                        gradient: "from-purple-500/30 via-slate-900 to-dark-950",
+                        icon: "fa-camera-retro"
+                    },
+                    {
+                        sub: "Gaming & Challenge",
+                        title: "YouTube A/B Test Thumbnail Pack (3 Variants)",
+                        badge: "BEST SELLER",
+                        badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+                        duration: "3 Unique Concepts",
+                        views: "YouTube Test & Compare Ready",
+                        desc: "Three distinct color and composition variations for a single video so you can test and maximize your click-through rate.",
+                        gradient: "from-emerald-500/30 via-cyan-950 to-dark-950",
+                        icon: "fa-layer-group"
+                    }
+                ]
+            },
+            graphics: {
+                subOptions: ["All Graphics", "Logo & Branding", "Social Media Kits", "Posters & Banners"],
+                items: [
+                    {
+                        sub: "Logo & Branding",
+                        title: "Modern Startup & Creator Logo Identity",
+                        badge: "VECTOR + 3D",
+                        badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30",
+                        duration: "AI, SVG, PNG & Brand Kit",
+                        views: "Unlimited Concepts",
+                        desc: "Minimalist, geometric, or mascot logos delivered in scalable vector formats with complete color & font guidelines.",
+                        gradient: "from-purple-600/30 via-blue-900/40 to-dark-950",
+                        icon: "fa-bezier-curve"
+                    },
+                    {
+                        sub: "Social Media Kits",
+                        title: "Instagram Carousel & Viral Post Templates",
+                        badge: "ENGAGING",
+                        badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
+                        duration: "1080x1350 Seamless Slide",
+                        views: "Editable Canva / Figma",
+                        desc: "Swipe-worthy educational carousels, announcement posts, and cohesive grid aesthetics for brands and influencers.",
+                        gradient: "from-cyan-600/30 via-teal-900/40 to-dark-950",
+                        icon: "fa-icons"
+                    },
+                    {
+                        sub: "Posters & Banners",
+                        title: "YouTube Channel Art, Stream Overlays & Banners",
+                        badge: "CREATOR KIT",
+                        badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/30",
+                        duration: "Responsive All-Device Fit",
+                        views: "OBS & YouTube Ready",
+                        desc: "Cohesive YouTube banners, live stream starting/BRB screens, esports jerseys, and promotional event posters.",
+                        gradient: "from-rose-600/30 via-indigo-950 to-dark-950",
+                        icon: "fa-palette"
+                    },
+                    {
+                        sub: "Logo & Branding",
+                        title: "Product Packaging & Business Card Design",
+                        badge: "PRINT READY",
+                        badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+                        duration: "300 DPI CMYK + Mockups",
+                        views: "3D Realistic Mockups",
+                        desc: "Premium label design, product boxes, digital visiting cards, and complete stationery for modern businesses.",
+                        gradient: "from-amber-600/30 via-slate-900 to-dark-950",
+                        icon: "fa-box-open"
+                    }
+                ]
+            }
+        };
+
+        let currentCategory = 'video';
+        let currentSubFilter = 'All Video Edits';
+
+        function switchStudioTab(category) {
+            currentCategory = category;
+            currentSubFilter = studioData[category].subOptions[0];
+
+            document.querySelectorAll('.studio-tab-btn').forEach(btn => {
+                btn.className = "studio-tab-btn px-6 py-3.5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 transition-all cursor-pointer bg-dark-800 text-slate-300 border border-slate-700 hover:border-cyan-500/40 hover:text-white";
+            });
+
+            const activeBtn = document.getElementById(`tab-btn-${category}`);
+            activeBtn.className = "studio-tab-btn active-tab px-6 py-3.5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 transition-all cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25";
+
+            renderSubOptions();
+            renderStudioCards();
+        }
+
+        function setSubFilter(sub) {
+            currentSubFilter = sub;
+            renderSubOptions();
+            renderStudioCards();
+        }
+
+        function renderSubOptions() {
+            const bar = document.getElementById('sub-options-bar');
+            const options = studioData[currentCategory].subOptions;
+            bar.innerHTML = options.map(opt => {
+                const isSelected = opt === currentSubFilter;
+                return `
+                    <button type="button" onclick="setSubFilter('${opt}')"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                            isSelected 
+                            ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 shadow-sm' 
+                            : 'bg-dark-800/80 text-slate-400 border border-slate-700/70 hover:text-white hover:border-slate-500'
+                        }">
+                        ${opt}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderStudioCards() {
+            const container = document.getElementById('studio-content-container');
+            const allItems = studioData[currentCategory].items;
+            const filteredItems = currentSubFilter.startsWith('All')
+                ? allItems
+                : allItems.filter(item => item.sub === currentSubFilter);
+
+            container.innerHTML = filteredItems.map((item, idx) => {
+                const isVideo = currentCategory === 'video';
+                const waText = encodeURIComponent(`Hi SatyexStudio! I am interested in "${item.title}" (${item.sub}). Please share pricing & details.`);
+                return `
+                    <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between tab-panel" style="animation-delay: ${idx * 60}ms">
+                        <div>
+                            <div onclick="openPreviewModal('${currentCategory}', ${idx})" 
+                                 class="relative h-48 bg-gradient-to-br ${item.gradient} p-5 flex flex-col justify-between cursor-pointer group overflow-hidden border-b border-slate-800/80">
+                                <div class="absolute inset-0 opacity-20 hero-grid-bg"></div>
+
+                                <div class="relative z-10 flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${item.badgeColor}">
+                                        ${item.badge}
+                                    </span>
+                                    <span class="text-xs font-mono text-slate-300 bg-dark-950/70 px-2.5 py-1 rounded-lg">
+                                        ${item.sub}
+                                    </span>
+                                </div>
+
+                                <div class="relative z-10 my-auto flex flex-col items-center justify-center">
+                                    <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white text-xl group-hover:scale-110 group-hover:bg-cyan-500 group-hover:border-cyan-400 transition-all shadow-xl">
+                                        <i class="fas ${isVideo ? 'fa-play ml-0.5' : item.icon}"></i>
+                                    </div>
+                                    <span class="text-[11px] font-medium text-slate-300 mt-2 opacity-85 group-hover:opacity-100">
+                                        ${isVideo ? 'Click to Preview Demo' : 'Click to Inspect Style'}
+                                    </span>
+                                </div>
+
+                                <div class="relative z-10 flex items-center justify-between text-[11px] text-slate-300 font-medium">
+                                    <span><i class="far fa-clock mr-1 text-cyan-400"></i>${item.duration}</span>
+                                    <span class="text-cyan-300">${item.views}</span>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <h3 class="font-display font-bold text-lg text-white mb-2 leading-snug">${item.title}</h3>
+                                <p class="text-slate-400 text-sm leading-relaxed">${item.desc}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex items-center gap-3">
+                            <a href="https://wa.me/919424482069?text=${waText}" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-xs sm:text-sm text-center transition-all shadow-md shadow-cyan-500/15">
+                                Book This Service
+                            </a>
+                            <button type="button" onclick="openPreviewModal('${currentCategory}', ${idx})"
+                                    class="py-2.5 px-3.5 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                                    title="Quick Preview">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openPreviewModal(category, filteredIndex) {
+            const allItems = studioData[category].items;
+            const filteredItems = currentSubFilter.startsWith('All')
+                ? allItems
+                : allItems.filter(item => item.sub === currentSubFilter);
+            const item = filteredItems[filteredIndex];
+            if (!item) return;
+
+            document.getElementById('modal-category').textContent = `${category.toUpperCase()} • ${item.sub}`;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-desc').textContent = item.desc;
+
+            const waText = encodeURIComponent(`Hi SatyexStudio! I loved the "${item.title}" sample on your website. I'd like to get something similar!`);
+            document.getElementById('modal-wa-link').href = `https://wa.me/919424482069?text=${waText}`;
+
+            const mediaBox = document.getElementById('modal-media-box');
+            if (category === 'video' && item.youtubeId) {
+                mediaBox.innerHTML = `
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&mute=1" 
+                            title="${item.title}" frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+                    </iframe>
+                `;
+            } else {
+                mediaBox.innerHTML = `
+                    <div class="w-full h-full bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center p-8 text-center">
+                        <div class="w-20 h-20 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center text-4xl text-cyan-300 mb-4 shadow-2xl">
+                            <i class="fas ${item.icon}"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold border ${item.badgeColor} mb-2">${item.badge}</span>
+                        <h4 class="font-display font-extrabold text-2xl text-white max-w-md">${item.title}</h4>
+                        <p class="text-xs text-slate-300 mt-2 font-mono">${item.duration} • ${item.views}</p>
+                    </div>
+                `;
+            }
+
+            const modal = document.getElementById('preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('modal-media-box').innerHTML = '';
+        }
+
+        document.getElementById('preview-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'preview-modal') closePreviewModal();
+        });
+
+        // ==================== CHATBOT LOGIC ====================
+        const chatbotMessages = document.getElementById('chatbot-messages');
+        const chatbotForm = document.getElementById('chatbot-form');
+        const chatbotInput = document.getElementById('chatbot-input');
+
+        const initialBotMessage = `
+            <div class="flex items-start gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs shrink-0 mt-0.5">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="bg-dark-800 border border-slate-700/80 text-slate-200 text-sm rounded-2xl rounded-tl-none px-4 py-3 max-w-[82%]">
+                    Namaste! Welcome to <strong>SatyexStudio</strong>. What are you looking for today — Website, Video Editing, Thumbnail/Logo, or our Free Logo Designer?
+                </div>
+            </div>
+        `;
+
+        function appendChatBubble(sender, text) {
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = "flex justify-end";
+                wrapper.innerHTML = `
+                    <div class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm rounded-2xl rounded-tr-none px-4 py-2.5 max-w-[80%] shadow-md">
+                        ${escapeHtml(text)}
+                    </div>
+                `;
+            } else {
+                wrapper.className = "flex items-start gap-2.5";
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs shrink-0 mt-0.5">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="bg-dark-800 border border-slate-700/80 text-slate-200 text-sm rounded-2xl rounded-tl-none px-4 py-3 max-w-[82%]">
+                        ${text}
+                    </div>
+                `;
+            }
+            chatbotMessages.appendChild(wrapper);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function getBotReply(query) {
+            const q = query.toLowerCase();
+            if (q.includes('insta') || q.includes('facebook') || q.includes('social')) {
+                return 'Follow SatyexStudio on <a href="https://www.instagram.com/satyexstudio?hvrq=MTdmcGFzZmk0dGZ3cg==" target="_blank" rel="noopener noreferrer" class="text-pink-400 underline font-semibold">Instagram</a> and <a href="https://www.facebook.com/share/1C5XBy1CXN/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline font-semibold">Facebook</a> for our latest edits & updates!';
+            }
+            if (q.includes('free') || q.includes('logo')) {
+                return 'Check out the <strong>Free Services</strong> section above! You can customize your logo and download it with the <strong>SatyexStudio</strong> watermark.';
+            }
+            if (q.includes('web') || q.includes('site')) {
+                return 'We build fast, responsive websites and web apps tailored to your brand. Share your brief in the contact form below or message on WhatsApp (+91 9424482069).';
+            }
+            if (q.includes('video') || q.includes('reel') || q.includes('edit')) {
+                return 'We edit Reels, Shorts, YouTube videos, and gaming/VFX clips with strong hooks, sound design, and pacing. Tap <strong>Editing & Design</strong> above to preview styles.';
+            }
+            if (q.includes('price') || q.includes('cost') || q.includes('turnaround')) {
+                return 'Turnaround is typically 24–48 hours for thumbnails/reels, and custom quotes depend on project scope. Use the form right below to get a direct quote.';
+            }
+            return 'Got it! You can scroll slightly down to submit your project details in the contact form or chat directly with SatyexStudio on WhatsApp (+91 9424482069).';
+        }
+
+        async function handleChatSubmit(text) {
+            const cleanText = text.trim();
+            if (!cleanText) return;
+            appendChatBubble('user', cleanText);
+
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from('chatbot_leads').insert([{ message: cleanText, source: 'website_chatbot' }]);
+                } catch (_) {}
+            }
+
+            setTimeout(() => {
+                appendChatBubble('bot', getBotReply(cleanText));
+            }, 350);
+        }
+
+        function sendQuickChat(topic) {
+            handleChatSubmit(topic);
+        }
+
+        function resetChatbot() {
+            chatbotMessages.innerHTML = initialBotMessage;
+        }
+
+        chatbotForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = chatbotInput.value;
+            chatbotInput.value = '';
+            handleChatSubmit(val);
+        });
+
+        // 6. Contact Form -> Supabase + WhatsApp Submission
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const service = document.getElementById('service-select').value;
+            const details = document.getElementById('project-details').value.trim();
+
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+
+            if (supabaseClient) {
+                feedback.textContent = "Saving inquiry to database and preparing WhatsApp...";
+                const { error } = await supabaseClient
+                    .from('inquiries')
+                    .insert([{ name, phone, service, details }]);
+
+                if (error) {
+                    feedback.textContent = `Database note: ${error.message}. Redirecting to WhatsApp...`;
+                } else {
+                    feedback.textContent = "Inquiry saved! Redirecting you to SatyexStudio's official WhatsApp (+91 9424482069)...";
+                }
+            } else {
+                feedback.textContent = "Redirecting you to SatyexStudio's official WhatsApp (+91 9424482069) with your project brief...";
+            }
+
+            const message = `*New Project Inquiry - SatyexStudio Website*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Contact:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A*Details:* ${encodeURIComponent(details)}`;
+            const whatsappUrl = `https://wa.me/919424482069?text=${message}`;
+
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            }, 600);
+        });
+
+        switchStudioTab('video');
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SatyexStudio • Web Development, Video Editing & Creative Design</title>
+  <meta name="description" content="SatyexStudio creative digital agency in Nateran, Vidisha, MP. Web development from ₹149, video editing from ₹99, YouTube thumbnails from ₹49, AI tools & live order tracking." />
+  <link rel="icon" type="image/jpeg" href="/assets/satyex-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="app-shell">
+    <!-- Top Sticky Navbar -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="row-wrap" style="gap: 10px;">
+          <button id="drawerToggleBtn" class="menu-toggle" aria-label="Open navigation menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <button id="brandHomeBtn" class="brand-btn" aria-label="Go to SatyexStudio Home">
+            <img src="/assets/satyex-logo.jpg" alt="SatyexStudio Official Logo" class="official-logo" />
+            <span>SatyexStudio</span>
+          </button>
+        </div>
+
+        <nav id="desktopNavPills" class="nav-links" aria-label="Primary navigation"></nav>
+
+        <div class="nav-actions">
+          <button id="navAuthBtn" class="auth-chip"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Mount -->
+    <main id="appMain" class="main-container"></main>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true">
+    <aside class="drawer-panel">
+      <div class="row-wrap" style="justify-content: space-between; margin-bottom: 10px;">
+        <div class="row-wrap">
+          <img src="/assets/satyex-logo.jpg" alt="SatyexStudio" class="official-logo" />
+          <div>
+            <div style="font-weight: 800;">SatyexStudio</div>
+            <div style="font-size: 0.72rem; color: var(--cyan);">Nateran, Vidisha, MP</div>
+          </div>
+        </div>
+        <button id="closeDrawerBtn" class="btn btn-outline btn-sm" aria-label="Close drawer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="drawerNavList" class="stack-sm"></div>
+    </aside>
+  </div>
+
+  <!-- Reusable Modal Mount (Auth / Account Vault / Preview) -->
+  <div id="modalBackdrop" class="backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modalContent" class="modal-panel"></div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <button id="whatsappFab" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="toast hidden" role="status"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
